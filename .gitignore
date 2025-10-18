@@ -1,0 +1,10 @@
+*.log
+.env.backup
+.env.production
+/storage/*.key
+/storage/pail
+/vendor
+Homestead.json
+Homestead.yaml
+Thumbs.db
+
