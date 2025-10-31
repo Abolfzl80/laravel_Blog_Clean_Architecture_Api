@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('blogs', function (Blueprint $table) {
             $table->id();
-            $table->string('title')->uniqid();
+            $table->string('title')->unique();
             $table->text('content');
             $table->string('file')->nullable();
             $table->foreignId('user_id')->constrined()->onDelete('cascade');

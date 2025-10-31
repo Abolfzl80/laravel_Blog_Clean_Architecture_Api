@@ -1,0 +1,13 @@
+register:
+curl -X POST http://127.0.0.1:8000/api/register \
+     -H "Content-Type: application/json" \
+     -d '{"name":"awqe23tq", "email":"asx12x43@gmail.com", "password":"12345678", "password_confirmation":"12345678"}'
+
+login:
+curl -X POST "http://localhost:8000/api/login" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -d '{
+    "email": "zxczxczxc@gmail.com",
+    "password": "12345678"
+  }'

@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Hash;
 use Tymon\JWTAuth\Facades\JWTAuth;
 use Illuminate\Support\Facades\Auth;
 use App\Jobs\WelcomeJob;
+use App\Events\WelcomeToUserEvnet;
 
 class AuthService
 {
@@ -21,6 +22,7 @@ class AuthService
     {
         $user['password'] = Hash::make($user['password']);
         $newu = $this->AuthRep->create($user);
+        event(new WelcomeToUserEvnet($user));
         dispatch(new WelcomeJob($newu));
         return $newu;
     }

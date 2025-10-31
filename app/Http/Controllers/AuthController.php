@@ -28,7 +28,7 @@ class AuthController extends Controller
                 'token' => $token,
             ], 201);
         }catch(\Exception $e){
-            return response()->json(['ERROR' => $e->getMessage()]);
+            return response()->json(['ERROR' => "$e"]);
         }
     }
 

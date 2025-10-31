@@ -20,7 +20,7 @@ Laravel 12
 
 ## Quick start-up
 
-1 = git clone https://github.com/abolyoo/...
+1 = git clone https://github.com/Abolfzl80/...
 2 = composer install
 3 = php artisan migrate
 4 = php artisan serve
