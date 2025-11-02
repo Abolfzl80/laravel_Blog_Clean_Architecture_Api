@@ -10,4 +10,9 @@ class AuthRepository
     {
         return User::create($user);
     }
+
+    public function profile($id)
+    {
+        return User::findOrFail($id);
+    }
 }

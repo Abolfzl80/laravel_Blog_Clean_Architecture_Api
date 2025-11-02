@@ -8,6 +8,59 @@ curl -X POST "http://localhost:8000/api/login" \
   -H "Content-Type: application/json" \
   -H "Accept: application/json" \
   -d '{
-    "email": "zxczxczxc@gmail.com",
+    "email": "asx12x43@gmail.com",
     "password": "12345678"
   }'
+
+logout:
+curl -X POST "http://localhost:8000/api/logout" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNzYyMDk3MjMwLCJleHAiOjE3NjIxMDA4MzAsIm5iZiI6MTc2MjA5NzIzMCwianRpIjoiMmJhZlJNN2Y2ZnFiTkxKTiIsInN1YiI6IjkiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.0x-7IygoYJZl9DeHys27agUZeBK1HBoKyvbi9ZMBqVg" \
+  -H "Accept: application/json" \
+
+profile:
+curl -X GET "http://localhost:8000/api/profile" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNzYyMDk3MjMwLCJleHAiOjE3NjIxMDA4MzAsIm5iZiI6MTc2MjA5NzIzMCwianRpIjoiMmJhZlJNN2Y2ZnFiTkxKTiIsInN1YiI6IjkiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.0x-7IygoYJZl9DeHys27agUZeBK1HBoKyvbi9ZMBqVg" \
+  -H "Accept: application/json" \
+
+
+Category:
+store
+curl -X POST "http://localhost:8000/api/category" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNzYyMDk0NDQxLCJleHAiOjE3NjIwOTgwNDEsIm5iZiI6MTc2MjA5NDQ0MSwianRpIjoiVzV6Ukl1SkROaEp2c29veiIsInN1YiI6IjkiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.LkWKNTSXkVo1Uvod4L43MX9ljTRvvE7TbJDAZwebr30" \
+  -d '{
+    "category": "popo"
+  }'
+
+
+
+Blog:
+index:
+curl -X GET "http://localhost:8000/api/blogs" \
+  -H "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNzYyMDkzOTg5LCJleHAiOjE3NjIwOTc1ODksIm5iZiI6MTc2MjA5Mzk4OSwianRpIjoiZGtVcVBkN0d4b1NOUkJjRyIsInN1YiI6IjkiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.3hB7kveB5-lVUCYWdHQW60zI-UdFsI-dEmNPig0PV7g" \
+  -H "Accept: application/json" \
+
+store
+curl -X POST "http://localhost:8000/api/blogs" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNzYyMDkzOTg5LCJleHAiOjE3NjIwOTc1ODksIm5iZiI6MTc2MjA5Mzk4OSwianRpIjoiZGtVcVBkN0d4b1NOUkJjRyIsInN1YiI6IjkiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.3hB7kveB5-lVUCYWdHQW60zI-UdFsI-dEmNPig0PV7g" \
+  -d '{
+    "title": "zxczxcz",
+    "content": "i donot know anythingg!!Q",
+    "category_id": 1
+  }'
+
+show:
+curl -X GET "http://localhost:8000/api/blogs/1" \
+  -H "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNzYyMDkzOTg5LCJleHAiOjE3NjIwOTc1ODksIm5iZiI6MTc2MjA5Mzk4OSwianRpIjoiZGtVcVBkN0d4b1NOUkJjRyIsInN1YiI6IjkiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.3hB7kveB5-lVUCYWdHQW60zI-UdFsI-dEmNPig0PV7g" \
+  -H "Accept: application/json" \
+
+delete:
+curl -X DELETE "http://localhost:8000/api/blogs/1" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNzYyMDkzOTg5LCJleHAiOjE3NjIwOTc1ODksIm5iZiI6MTc2MjA5Mzk4OSwianRpIjoiZGtVcVBkN0d4b1NOUkJjRyIsInN1YiI6IjkiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.3hB7kveB5-lVUCYWdHQW60zI-UdFsI-dEmNPig0PV7g" \

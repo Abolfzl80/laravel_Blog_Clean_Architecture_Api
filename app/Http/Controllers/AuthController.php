@@ -7,6 +7,7 @@ use App\Services\AuthService;
 use App\Http\Requests\registerrequest;
 use App\Http\Requests\loginrequest;
 use Tymon\JWTAuth\Facades\JWTAuth;
+use App\Http\Resources\ProfileResource;
 
 class AuthController extends Controller
 {
@@ -42,6 +43,21 @@ class AuthController extends Controller
         }catch(\Exception $e){
             return response()->json(['ERROR' => $e->getMessage()]);
         }
+    }
 
+    public function logout(Request $request)
+    {
+        try{
+            $user = $this->AuthSer->logoutUser($request->user());
+            return response()->json(['message' => 'Successfully Logout!!']);
+        }catch(\Exception $e){
+            return response()->json(['ERROR' => $e->getMessage()]);
+        } 
+    }
+
+    public function profile(Request $request)
+    {
+        $u = $this->AuthSer->profileUser($request->user()->id);
+        return new ProfileResource($u);
     }
 }

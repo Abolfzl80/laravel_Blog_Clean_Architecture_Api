@@ -35,4 +35,16 @@ class AuthService
 
         return $token;
     }
+
+    public function logoutUser($user)
+    {
+        $s = JWTAuth::invalidate(JWTAuth::getToken($user));
+        return $s; 
+    }
+
+    public function profileUser($user)
+    {
+        $u = $this->AuthRep->profile($user);
+        return $u; 
+    }
 }

@@ -55,17 +55,26 @@ class BlogController extends Controller
 
     public function show($id)
     {
-        $blog = $this->BlogSer->seenblog($id);
-        return response()->json($blog);
+        try{
+            $blog = $this->BlogSer->seenblog($id);
+            return response()->json($blog);
+        }catch(\Exception $e){
+            return response()->json(['Error', '404 Error Not Found!']);
+        }
+ 
     }
 
     public function delete($id)
     {
-        $blog = $this->BlogSer->seenblog($id);
-        $this->authorize('delete', $blog);
-        $blog = $this->BlogSer->destroy($blog);
-        return response()->json([
-            'message' => 'Successed Deleted Blog',
-        ]);
+        try{
+            $blog = $this->BlogSer->seenblog($id);
+            $this->authorize('delete', $blog);
+            $blog = $this->BlogSer->destroy($blog);
+            return response()->json([
+                'message' => 'Successed Deleted Blog',
+            ]);
+        }catch(\Exception $e){
+            return response()->json(['Error', '404 Error Not Found!']);
+        }
     }
 }
